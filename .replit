@@ -1,0 +1,54 @@
+modules = ["nodejs-20", "web", "bash", "postgresql-16"]
+[agent]
+expertMode = true
+integrations = ["javascript_gemini:1.0.0", "javascript_object_storage:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["jq"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Frontend"
+
+[[workflows.workflow]]
+name = "Frontend"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev -- --port 5000 --hostname 0.0.0.0"
+waitForPort = 5000
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "start"]
+build = ["npm", "run", "build"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+
+[userenv]
+
+[userenv.development]
+TEST_USER_EMAIL = "test@finsight.com"
+TEST_USER_PASSWORD = "TestPass123!"
+DEBUG_SQL = "false"
+USE_STREAMLINED_PIPELINE = "true"
+NEXT_PUBLIC_USE_AGENT_NETWORK = "false"
+
+[userenv.shared]
+DISABLE_QUERY_CACHE = "true"

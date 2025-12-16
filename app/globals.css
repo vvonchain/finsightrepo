@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Professional Blue Enterprise Theme - Updated color palette for modern business applications */
+  --background: oklch(1 0 0); /* Pure white for clarity and spaciousness */
+  --foreground: oklch(0.25 0 0); /* Dark gray (#374151) for text readability */
+  --card: oklch(0.98 0.02 230); /* Light blue (#f0f9ff) for subtle sections */
+  --card-foreground: oklch(0.25 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0 0);
+  --primary: oklch(0.45 0.15 230); /* Blue-600 (#2563eb) for professionalism */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.55 0.18 235); /* Bright blue (#3b82f6) for accents */
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.98 0.02 230); /* Light blue for less prominent elements */
+  --muted-foreground: oklch(0.35 0 0);
+  --accent: oklch(0.55 0.18 235); /* Bright blue for highlights */
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.55 0.22 25); /* Red for errors */
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.02 230); /* Subtle blue border */
+  --input: oklch(1 0 0); /* Clean white input backgrounds */
+  --ring: oklch(0.45 0.15 230 / 0.3); /* Blue focus ring */
+  --chart-1: oklch(0.45 0.15 230); /* Primary blue for charts */
+  --chart-2: oklch(0.55 0.18 235); /* Secondary blue for charts */
+  --chart-3: oklch(0.55 0.22 25); /* Red for charts */
+  --chart-4: oklch(0.45 0.05 240); /* Professional blue-gray */
+  --chart-5: oklch(0.25 0 0); /* Dark gray for charts */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.98 0.02 230); /* Light blue sidebar */
+  --sidebar-foreground: oklch(0.25 0 0);
+  --sidebar-primary: oklch(0.45 0.15 230);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.55 0.18 235);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.88 0.02 230);
+  --sidebar-ring: oklch(0.45 0.15 230 / 0.3);
+}
+
+.dark {
+  /* Updated dark mode colors to maintain enterprise blue theme */
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.15 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.55 0.18 235); /* Brighter blue for dark mode */
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.45 0.15 230);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.18 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.55 0.18 235);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.22 0 0);
+  --input: oklch(0.18 0 0);
+  --ring: oklch(0.55 0.18 235 / 0.3);
+  --chart-1: oklch(0.55 0.18 235);
+  --chart-2: oklch(0.45 0.15 230);
+  --chart-3: oklch(0.65 0.22 25);
+  --chart-4: oklch(0.55 0.08 240);
+  --chart-5: oklch(0.65 0 0);
+  --sidebar: oklch(0.15 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.55 0.18 235);
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --sidebar-accent: oklch(0.18 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.22 0 0);
+  --sidebar-ring: oklch(0.55 0.18 235 / 0.3);
+}
+
+@theme inline {
+  /* Updated font variables to use Inter as primary font */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), "Inter", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Added enterprise typography hierarchy using Inter */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold;
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1 {
+    @apply text-3xl lg:text-4xl;
+  }
+
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl lg:text-2xl;
+  }
+
+  h4 {
+    @apply text-lg lg:text-xl;
+  }
+
+  /* Enhanced spacing and layout standards */
+  .container {
+    @apply px-4 lg:px-8;
+  }
+
+  /* Professional card styling */
+  .card-enterprise {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  /* Enhanced button styling for enterprise feel */
+  .btn-enterprise {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-2 focus:ring-ring;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 focus:ring-2 focus:ring-ring;
+  }
+
+  /* Professional table styling */
+  .table-enterprise {
+    @apply w-full border-collapse;
+  }
+
+  .table-enterprise th {
+    @apply bg-muted border border-border px-4 py-3 text-left font-semibold text-foreground;
+  }
+
+  .table-enterprise td {
+    @apply border border-border px-4 py-3 text-foreground;
+  }
+
+  .table-enterprise tr:nth-child(even) {
+    @apply bg-card;
+  }
+
+  .table-enterprise tr:hover {
+    @apply bg-accent/10;
+  }
+
+  /* Inter font utilities for specific components */
+  .font-inter {
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  }
+
+  /* Chat response specific styling */
+  .chat-response {
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  .chat-response * {
+    font-family: inherit !important;
+  }
+
+  /* Smooth page transitions for professional feel */
+  .page-transition {
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Enhance scrollbar for desktop */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Professional card hover effects */
+  .card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Screen Reader Only - Visually hidden but accessible to screen readers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Professional Print Styles for Reports */
+  @media print {
+    /* Hide non-essential UI elements */
+    nav,
+    aside,
+    button,
+    .no-print,
+    [aria-label="close"],
+    [aria-label="minimize"],
+    [aria-label="maximize"] {
+      display: none !important;
+    }
+
+    /* Page setup */
+    @page {
+      margin: 0.75in;
+      size: letter portrait;
+    }
+
+    /* Typography */
+    body {
+      font-size: 11pt;
+      line-height: 1.4;
+      color: #000;
+      background: white;
+    }
+
+    h1 { font-size: 18pt; margin-bottom: 12pt; }
+    h2 { font-size: 14pt; margin-bottom: 10pt; }
+    h3 { font-size: 12pt; margin-bottom: 8pt; }
+    h4 { font-size: 11pt; margin-bottom: 6pt; }
+
+    /* Tables */
+    table {
+      page-break-inside: avoid;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      page-break-inside: avoid;
+    }
+
+    /* Avoid breaking elements */
+    h1, h2, h3, h4, h5, h6 {
+      page-break-after: avoid;
+    }
+
+    img, figure, table {
+      page-break-inside: avoid;
+    }
+
+    /* KPI Cards */
+    [class*="grid-cols"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Links */
+    a {
+      text-decoration: none;
+      color: #000;
+    }
+
+    a[href]:after {
+      content: " (" attr(href) ")";
+      font-size: 9pt;
+      color: #666;
+    }
+
+    /* Remove animations */
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Improve contrast */
+    .text-gray-500, .text-gray-600, .text-gray-700 {
+      color: #333 !important;
+    }
+
+    /* Professional spacing */
+    section {
+      margin-bottom: 1rem;
+    }
+
+    .page-break-before {
+      page-break-before: always;
+    }
+
+    .page-break-after {
+      page-break-after: always;
+    }
+  }
+
+  /* BIG custom scrollbar for chat messages area */
+  .chat-scroll-area {
+    scrollbar-width: thick; /* Firefox - make it thick */
+    scrollbar-color: #6B7280 #E5E7EB; /* thumb track - darker colors */
+  }
+
+  .chat-scroll-area::-webkit-scrollbar {
+    width: 20px; /* Much bigger scrollbar */
+  }
+
+  .chat-scroll-area::-webkit-scrollbar-track {
+    background: #E5E7EB;
+    border-radius: 10px;
+    margin: 4px;
+  }
+
+  .chat-scroll-area::-webkit-scrollbar-thumb {
+    background: #6B7280;
+    border-radius: 10px;
+    border: 3px solid #E5E7EB;
+    min-height: 40px; /* Ensures the thumb is always visible */
+  }
+
+  .chat-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #4B5563;
+  }
+  
+  .chat-scroll-area::-webkit-scrollbar-thumb:active {
+    background: #374151;
+  }
+}
