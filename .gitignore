@@ -30,3 +30,8 @@ next-env.d.ts
 
 # local state
 /.local/
+
+# Large data files (keep locally, not in git)
+data/*.csv
+data/.DS_Store
+.DS_Store

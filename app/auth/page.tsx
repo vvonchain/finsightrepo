@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, Suspense, useEffect } from "react";
 import { authClient } from "@/lib/better-auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,9 +18,15 @@ function AuthForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [callbackUrl, setCallbackUrl] = useState("/dashboard");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  
+  // Extract callback URL on client side only to avoid hydration issues
+  useEffect(() => {
+    const url = searchParams.get("callbackUrl") || "/dashboard";
+    setCallbackUrl(url);
+  }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,19 +37,19 @@ function AuthForm() {
       const result = await authClient.signIn.email({
         email,
         password,
-        fetchOptions: {
-          onSuccess: () => {
-            window.location.href = callbackUrl;
-          },
-        },
+        callbackURL: callbackUrl,
       });
 
       if (result.error) {
         setError(result.error.message || "Failed to sign in");
+        setIsLoading(false);
+      } else {
+        // Login successful, redirect
+        window.location.href = callbackUrl;
       }
     } catch (err) {
+      console.error("Login error:", err);
       setError("An unexpected error occurred");
-    } finally {
       setIsLoading(false);
     }
   };

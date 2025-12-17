@@ -42,6 +42,11 @@ const getTrustedOrigins = (request: Request): string[] => {
 
 // Determine baseURL - prioritize custom domain, then Replit domain, then localhost
 const getBaseURL = () => {
+  // Explicitly set URL takes precedence
+  if (process.env.BETTER_AUTH_URL) {
+    return process.env.BETTER_AUTH_URL;
+  }
+  
   // Production: Use custom domain
   if (!isDevelopment) {
     return `https://${customDomain}`;
@@ -52,7 +57,7 @@ const getBaseURL = () => {
     return `https://${replitDevDomain}`;
   }
   
-  return "http://localhost:5000";
+  return "http://localhost:3000";
 };
 
 // Create auth instance for PostgreSQL
